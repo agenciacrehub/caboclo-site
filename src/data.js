@@ -1,6 +1,4 @@
-'use strict';
-
-const categorias = [
+export const categorias = [
   { id: 'basicos', nome: 'Básicos da obra', resumo: 'Cimentos, areia, tijolos e treliças', descricao: 'Materiais para a base e a estrutura da obra, da areia às treliças.', foto: 'cat-basico.webp' },
   { id: 'pisos', nome: 'Pisos e revestimentos', resumo: 'Cerâmicas e porcelanatos', descricao: 'Pisos, porcelanatos e revestimentos para os ambientes da sua casa.', foto: 'cat-pisos.webp' },
   { id: 'tintas', nome: 'Tintas', resumo: 'Tintas e massas para pintura', descricao: 'Tintas para ambientes internos e externos e massa corrida para preparar as superfícies.', foto: 'cat-tintas.webp' },
@@ -10,7 +8,7 @@ const categorias = [
   { id: 'argamassas', nome: 'Argamassas e impermeabilizantes', resumo: 'Assentamento e proteção', descricao: 'Argamassas, rejuntes e impermeabilizantes para assentar e proteger.', foto: 'cat-argamassas.webp' }
 ];
 
-const produtos = [
+export const produtos = [
   { id: 'cimento-poty', categoria: 'basicos', nome: 'Cimento Poty', foto: 'material-cimento-poty.webp', detalhe: 'Cimento para a base da obra.', unidade: ['saco', 'sacos'], specs: ['Cimento ensacado'] },
   { id: 'cimento-mizu', categoria: 'basicos', nome: 'Cimento Mizu', detalhe: 'Cimento para a base da obra.', unidade: ['saco', 'sacos'], specs: ['Cimento ensacado'] },
   { id: 'cimento-apodi', categoria: 'basicos', nome: 'Cimento Apodi', detalhe: 'Cimento para a base da obra.', unidade: ['saco', 'sacos'], specs: ['Cimento ensacado'] },
@@ -33,32 +31,30 @@ const produtos = [
   { id: 'fortlev', categoria: 'instalacoes', nome: 'Caixa-d’água Fortlev', nomeOrcamento: 'Caixa-d’água Fortlev 500 L', foto: 'material-caixa-fortlev.webp', detalhe: 'Capacidade de 500 L.', unidade: ['un.', 'un.'], specs: ['500 L'] },
   { id: 'tubo', categoria: 'instalacoes', nome: 'Tubo de esgoto Tigre', foto: 'tubo-esgoto.webp', detalhe: 'Diâmetro de 100 mm, barra de 6 m.', unidade: ['barra', 'barras'], specs: ['Ø 100 mm', '6 m'] },
   { id: 'cabo', categoria: 'instalacoes', nome: 'Cabo flexível Corcovado', foto: 'cabo-vermelho.webp', detalhe: 'Vermelho, 2,5 mm², rolo de 100 m.', unidade: ['rolo', 'rolos'], specs: ['2,5 mm²', '100 m', 'Vermelho'] },
-  { id: 'piso-cercamp-branco', categoria: 'pisos', nome: 'Piso Cercamp Branco 46 × 46 cm', detalhe: 'Piso totalmente branco.', unidade: ['', ''], specs: ['46 × 46 cm', 'Branco'] },
+  { id: 'piso-cercamp-branco', categoria: 'pisos', nome: 'Piso Cercamp Branco 46 × 46 cm', detalhe: 'Piso totalmente branco.', unidade: ['', ''], specs: ['46 × 46 cm', '2,3 m²/caixa', 'Branco'], caixaM2: 2.3 },
   { id: 'verbras-standard-15l', categoria: 'tintas', nome: 'Tinta Verbras Standard Fosco 15 L', foto: 'material-tinta-verbras-standard.webp', detalhe: 'Embalagem de 15 L.', unidade: ['balde', 'baldes'], specs: ['15 L', 'Fosco'] },
   { id: 'bacia-saveiro', categoria: 'loucas', nome: 'Bacia Saveiro com caixa 3/6 L', detalhe: 'Bacia com caixa acoplada e descarga dupla.', unidade: ['conjunto', 'conjuntos'], specs: ['3/6 L', 'Caixa acoplada'] },
   { id: 'argamassa', categoria: 'argamassas', nome: 'Argamassa Quartzolit Cimentcola Externo AC II', foto: 'saco.webp', detalhe: 'Para assentamento de revestimentos.', unidade: ['saco', 'sacos'], specs: ['AC II', 'Uso externo'] }
 ];
 
-const lojas = [
+export const lojas = [
   { id: 'matriz', nome: 'Matriz', bairro: 'Pindorama', foto: 'fachada-matriz.webp', enquadramento: '50% 49%', endereco: 'Av. Dep. Pinheiro Machado, 1550', mapa: 'Av. Dep. Pinheiro Machado, 1550, Parnaíba - PI', horario: 'Seg a sex, 7h às 18h · Sáb, 7h às 13h', fixo: '8633231622', textoFixo: '(86) 3323-1622', whatsapp: '5586994525475', textoWhatsApp: '(86) 99452-5475', detalhe: 'Loja climatizada com estacionamento privativo.', semana: [['07:00', '18:00']], sabado: [['07:00', '13:00']] },
   { id: 'centro', nome: 'Centro', bairro: 'Centro', foto: 'fachada-centro.webp', enquadramento: '50% 53%', endereco: 'Av. Pres. Getúlio Vargas, 59/71', mapa: 'Caboclo Construções Centro, Av. Pres. Getúlio Vargas, Parnaíba - PI', horario: 'Seg a sex, 7h30 às 17h30 · Sáb, 7h30 às 12h', fixo: '8633211139', textoFixo: '(86) 3321-1139', whatsapp: '5586995663434', textoWhatsApp: '(86) 99566-3434', detalhe: 'Perto do Museu do Mar e da Catedral.', semana: [['07:30', '17:30']], sabado: [['07:30', '12:00']] },
   { id: 'cimentos', nome: 'Caboclo Cimentos', bairro: 'Frei Higino', foto: 'fachada-cimentos.webp', enquadramento: '50% 46%', endereco: 'Av. do Contorno, 2220', mapa: 'Caboclo Cimentos, Av. do Contorno, 2220, Parnaíba - PI', horario: 'Seg a sex, 7h às 11h30 e 13h às 18h · Sáb, 7h às 13h', whatsapp: '5586994219773', textoWhatsApp: '(86) 99421-9773', detalhe: 'Perto da Rua Madre Savina Petrilli.', semana: [['07:00', '11:30'], ['13:00', '18:00']], sabado: [['07:00', '13:00']] }
 ];
 
-const fases = [
-  { id: 'base', nome: 'Base', texto: 'Fundação e eixos de referência', produtos: ['cimento-poty', 'cimento-mizu', 'cimento-apodi', 'areia', 'impermeabilizante'] },
-  { id: 'estrutura', nome: 'Estrutura', texto: 'Treliças e alvenaria', produtos: ['trelica', 'tijolos'] },
-  { id: 'instalacoes', nome: 'Instalações', texto: 'Hidráulica e elétrica', produtos: ['fortlev', 'tubos-conexoes', 'cabo', 'eletroduto'] },
-  { id: 'acabamento', nome: 'Acabamento', texto: 'Revestimento e pintura', produtos: ['verbras-standard', 'argamassa-kolamassa', 'massa-corrida', 'piso'] }
+export const fases = [
+  { id: 'base', nome: 'Base', texto: 'Preparação e proteção da fundação', produtos: ['areia', 'cimento-poty', 'impermeabilizante'] },
+  { id: 'estrutura', nome: 'Estrutura', texto: 'Treliças e alvenaria', produtos: ['tijolos', 'trelica'] },
+  { id: 'instalacoes', nome: 'Instalações', texto: 'Hidráulica e elétrica', produtos: ['eletroduto', 'cabo', 'tubos-conexoes', 'fortlev'] },
+  { id: 'acabamento', nome: 'Acabamento', texto: 'Revestimento e pintura', produtos: ['massa-corrida', 'verbras-standard', 'argamassa-kolamassa', 'piso-cercamp-branco'] }
 ];
 
-const configuracao = {
+export const configuracao = {
   whatsappGeral: '5586995224254',
   fuso: 'America/Fortaleza',
   anoFundacao: 1980,
-  urlPublica: '',
   analyticsId: '',
-  mosaicoMapa: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   avaliacoes: { nota: '4,7', total: 494 },
   depoimentos: [
     {
@@ -81,20 +77,16 @@ const configuracao = {
   marcas: [
     { nome: 'Fortlev', foto: 'marca-fortlev.webp' },
     { nome: 'Tintas Verbras', foto: 'marca-verbras.webp' },
-    { nome: 'Cerbras', foto: 'marca-cerbras.webp' },
+    { nome: 'Biancogres', foto: 'marca-biancogres.png' },
     { nome: 'Kolamassa', foto: 'marca-kolamassa.webp' }
   ]
 };
 
 // A equipe inclui aqui somente campanhas autorizadas para publicação.
-const promocoes = [
+export const promocoes = [
   { produto: 'vertex', titulo: 'Tinta Verbras Vertex Fosco', texto: 'Embalagem de 15 L', preco: '164,50', imagem: 'oferta-vertex-verbras.webp', publicar: true },
   { produto: 'piso-cercamp-branco', titulo: 'Piso Cercamp Branco', texto: 'Formato 46 × 46 cm', preco: '26,90', imagem: 'oferta-piso-cercamp.webp', publicar: true },
   { produto: 'verbras-standard-15l', titulo: 'Tinta Verbras Standard Fosco', texto: 'Embalagem de 15 L', preco: '239,50', imagem: 'oferta-standard-verbras.webp', publicar: true },
   { produto: 'fortlev', titulo: 'Caixa-d’água Fortlev', texto: 'Capacidade de 500 L', preco: '337,40', imagem: 'oferta-caixa-fortlev.webp', publicar: true },
   { produto: 'bacia-saveiro', titulo: 'Bacia Saveiro com caixa', texto: 'Descarga de 3 ou 6 L', preco: '475,90', imagem: 'oferta-bacia-saveiro.webp', publicar: true }
 ];
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { categorias, produtos, lojas, fases, configuracao, promocoes };
-}
