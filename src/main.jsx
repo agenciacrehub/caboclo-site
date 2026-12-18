@@ -26,6 +26,7 @@ function Home({ consentimento }) {
   const origemGaveta = useRef(null);
   const timerAviso = useRef(null);
   const { lista, adicionar, alterar, total } = useLista(avisar);
+  const entradaLiberada = Boolean(consentimento.preferencia);
 
   useEffect(() => {
     const relogio = setInterval(() => setAgora(new Date()), 60_000);
@@ -33,7 +34,7 @@ function Home({ consentimento }) {
     observador.observe(secaoOrcamento.current);
     if (location.hash) {
       const alvo = document.getElementById(location.hash.slice(1));
-      alvo?.scrollIntoView({ block: 'start' });
+      alvo?.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     return () => {
       clearInterval(relogio);
@@ -95,7 +96,7 @@ function Home({ consentimento }) {
   return <>
     <Cabecalho perfil={perfil} setPerfil={setPerfil} abrirLista={abrirLista} total={total} />
     <main id="conteudo">
-      <Hero perfil={perfil} abrirLista={abrirLista} adicionar={adicionar} entradaLiberada={Boolean(consentimento.preferencia)} />
+      <Hero perfil={perfil} abrirLista={abrirLista} adicionar={adicionar} entradaLiberada={entradaLiberada} />
       <Beneficios />
       <FaixaCategorias abrirCategoria={abrirCategoria} />
       <Ofertas adicionar={adicionar} />
@@ -103,7 +104,7 @@ function Home({ consentimento }) {
         abrirCategoria={abrirCategoria} abrirLista={abrirLista} adicionar={adicionar} />
       <Calculadoras adicionar={adicionar} />
       <Entrega abrirLista={abrirLista} />
-      <Lojas preferencia={consentimento.preferencia} agora={agora} />
+      <Lojas entradaLiberada={entradaLiberada} agora={agora} />
       <Orcamento secao={secaoOrcamento} pedido={pedido} agora={agora} lista={lista} alterar={alterar} avisar={avisar} />
       <Sobre abrirLista={abrirLista} />
     </main>

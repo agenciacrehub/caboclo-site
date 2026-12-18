@@ -89,12 +89,15 @@ export function AvisoCookies({ preferencia, salvar, obrigatorio = false, aberto 
         {!precisaEscolher && <button type="button" className="icon-button" aria-label="Fechar preferências" onClick={fechar}><Icon name="close" /></button>}
       </header>
       <p id="cookies-descricao">
-        Usamos armazenamento no navegador para manter sua lista e lembrar sua escolha. Se você permitir recursos opcionais, exibiremos mapas do Google no site{temMedicao ? ' e mediremos o uso do catálogo' : ''}.
+        Usamos armazenamento no navegador para manter sua lista e lembrar sua confirmação. A seção de lojas exibe mapas do Google automaticamente.
+        {temMedicao && ' Com sua autorização, também medimos o uso do catálogo.'}
       </p>
       <a className="text-link" href="/privacidade/">Leia nossa política de privacidade <Icon name="up" /></a>
       <div className="cookie-actions">
-        <button type="button" className="button button-ink" onClick={() => confirmar('essenciais')}>Só os essenciais</button>
-        <button type="button" className="button button-primary" onClick={() => confirmar('opcionais')}>Permitir opcionais</button>
+        <button type="button" className={`button ${temMedicao ? 'button-ink' : 'button-primary'}`} onClick={() => confirmar('essenciais')}>
+          {temMedicao ? 'Continuar sem medição' : 'Entendi, continuar'}
+        </button>
+        {temMedicao && <button type="button" className="button button-primary" onClick={() => confirmar('opcionais')}>Permitir medição</button>}
       </div>
     </dialog>
   );
@@ -116,13 +119,13 @@ export function PaginaPrivacidade({ consentimento }) {
         </section>
         <section aria-labelledby="privacidade-cookies">
           <h2 id="privacidade-cookies">Cookies e preferências</h2>
-          <p>Um cookie guarda sua escolha por até 180 dias. Você pode alterar a preferência a qualquer momento.</p>
+          <p>Um cookie guarda sua confirmação por até 180 dias. {temMedicao && 'Você pode alterar a preferência de medição a qualquer momento.'}</p>
           <button type="button" className="button button-ink" onClick={() => setAberto(true)}>Preferências de cookies</button>
         </section>
         <section aria-labelledby="privacidade-servicos">
           <h2 id="privacidade-servicos">Mapas e serviços externos</h2>
-          <p>Na seção de lojas, o mapa do Google é exibido quando você permite recursos opcionais ou escolhe carregar o mapa durante a visita. Os links de rota, WhatsApp e Instagram abrem serviços externos.</p>
-          {temMedicao && <p>A medição de uso é ativada quando você permite recursos opcionais. Somente interações do site são medidas, como adicionar um produto à lista ou abrir o WhatsApp.</p>}
+          <p>O mapa do Google carrega automaticamente quando você se aproxima da seção de lojas. Por ser um serviço externo, o Google pode usar seus próprios cookies, de acordo com as configurações do navegador. Os links de rota, WhatsApp e Instagram abrem serviços externos.</p>
+          {temMedicao && <p>A medição de uso é ativada quando você permite a medição. Somente interações do site são medidas, como adicionar um produto à lista ou abrir o WhatsApp.</p>}
         </section>
         <section aria-labelledby="privacidade-contato">
           <h2 id="privacidade-contato">Contato</h2>

@@ -5,14 +5,12 @@ import { Icon } from './Icons.jsx';
 import { evento } from './Privacy.jsx';
 import { TituloSecao, WhatsAppLink } from './Shared.jsx';
 
-export function Lojas({ preferencia, agora }) {
+export function Lojas({ entradaLiberada, agora }) {
   const [unidade, setUnidade] = useState('matriz');
-  const [mapaAvulso, setMapaAvulso] = useState(false);
   const loja = lojas.find(({ id }) => id === unidade);
   const aberta = lojaAberta(loja, agora);
   const rota = rotaLoja(loja);
   const origem = `loja-${loja.id}`;
-  const mapaPermitido = preferencia === 'opcionais' || mapaAvulso;
 
   function registrarRota() {
     evento('store_route_click', { unidade: loja.id });
@@ -27,7 +25,7 @@ export function Lojas({ preferencia, agora }) {
           aria-pressed={unidade === id} aria-controls="painel-loja" onClick={() => setUnidade(id)}>{nome}</button>)}
       </div>
       <div className="store-panel" id="painel-loja">
-        <article className="store-card" aria-labelledby="nome-unidade">
+        <article key={loja.id} className="store-card" aria-labelledby="nome-unidade">
           <a className="store-photo" href={rota} target="_blank" rel="noopener" onClick={registrarRota}
             aria-label={`${loja.bairro}, como chegar à unidade ${loja.nome}`}>
             <img src={imagem(loja.foto)} alt="" width="520" height="270" loading="lazy" style={{ objectPosition: loja.enquadramento }} />
@@ -49,15 +47,9 @@ export function Lojas({ preferencia, agora }) {
           </div>
         </article>
         <div className="stores-map">
-          {mapaPermitido
-            ? <iframe key={loja.id} loading="lazy" title={`Mapa da unidade ${loja.nome}`}
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(loja.mapa)}&output=embed`}
-                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-            : <div className="map-placeholder">
-                <Icon name="pin" />
-                <h3>{loja.nome} no mapa</h3>
-                <button type="button" className="button button-ink" onClick={() => setMapaAvulso(true)}>Carregar mapa do Google</button>
-              </div>}
+          {entradaLiberada && <iframe key={loja.id} loading="lazy" title={`Mapa da unidade ${loja.nome}`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(loja.mapa)}&output=embed`}
+            referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
         </div>
       </div>
     </div>
