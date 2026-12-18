@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { configuracao } from '../data.js';
+import { configuracao, promocoes } from '../data.js';
 import { anoAtual, imagem, whatsapp } from '../site.js';
 import { Icon } from './Icons.jsx';
 
@@ -70,6 +70,7 @@ export function Cabecalho({ perfil, setPerfil, abrirLista, total }) {
       <div className="shell header-inner">
         <Brand />
         <nav className={`primary-nav${menu ? ' is-open' : ''}`} id="menu-principal" aria-label="Navegação principal">
+          {promocoes.some(({ publicar }) => publicar) && <a href="#ofertas" onClick={() => setMenu(false)}>Ofertas</a>}
           <a href="#catalogo" onClick={() => setMenu(false)}>Catálogo</a>
           <a href="#calculadoras" onClick={() => setMenu(false)}>Calculadoras</a>
           <a href="#lojas" onClick={() => setMenu(false)}>Lojas</a>

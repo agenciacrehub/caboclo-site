@@ -9,7 +9,7 @@ export function Ofertas({ adicionar }) {
   const publicadas = promocoes.filter(({ publicar }) => publicar);
   if (!publicadas.length) return null;
 
-  return <section id="promocoes" className="campaigns section-light" aria-labelledby="titulo-promocoes">
+  return <section id="ofertas" className="campaigns section-light" aria-labelledby="titulo-promocoes">
     <div className="shell">
       <TituloSecao id="titulo-promocoes" descricao="Valores das artes promocionais em Pix ou espécie. Confirme a vigência pelo WhatsApp.">Ofertas em destaque</TituloSecao>
       <div className="campaign-grid">
